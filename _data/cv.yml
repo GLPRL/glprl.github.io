@@ -1,0 +1,42 @@
+# Single source for the experience timeline, education, certifications
+# and the printable CV (/cv/). After editing, regenerate the PDF:
+#   node tools/cv-pdf.js   (see README)
+
+experience:
+  - role: IoT Security Engineer & Architect
+    hash: a3f9c21
+    org: Clalit Biomedical Engineering
+    period: 2025 – present
+    current: true
+    points:
+      - "Security architecture, guidance and oversight for 300+ healthcare IT, IoT and medical-device projects and pilots, from design through go-live."
+      - "Author HLD and LLD documents that turn security requirements into implementable controls, applying defense in depth in clinical environments."
+      - "Design secure network architectures for medical devices, including network segmentation and zero trust."
+      - "Align IoT/OT security architecture with CIS Controls v8, IEC 62443 and NIST CSF, prioritizing asset inventory, secure configuration and access control."
+      - "Risk assessments and threat modeling for systems, applications and servers: risk scoring, compensating controls and residual-risk documentation."
+      - "Lead organization-wide IoT security hardening across dozens of sites, with clinical, engineering, regulatory, vendor and manufacturer teams."
+      - "Authored and standardized security SOPs for IoT system engineers, making hardening practices repeatable across the organization."
+  - role: SecOps
+    hash: 7b1e04d
+    org: Mekorot
+    period: 2024 – 2025
+    points:
+      - "Investigated cyberattacks in critical ICS and IT environments using multiple SIEM and SOAR platforms."
+      - "Handled and investigated dozens of incidents a month across critical ICS and enterprise environments."
+      - "Provided proactive, actionable intelligence on emerging threats."
+
+education:
+  - name: B.Sc. Computer Science
+    org: Bar-Ilan University
+  - name: CISO & DPO Course
+    org: Bar-Ilan University, School of Hi-Tech and Cyber Security
+
+certifications:
+  - name: TryHackMe
+    detail: Former top 2% worldwide, top 50 in Israel
+  - name: AWS Cloud Practitioner Essentials
+    detail: AWS & Sela College, with preparation for the official certification
+
+project:
+  name: CBRBRKR
+  text: "Designed and built CBRBRKR, a multi-agent AI platform for cyber defense in which a supervisory orchestrator coordinates specialized agents across SecOps, threat intelligence, detection engineering, AppSec, compliance and other domains. Secured the platform's AI layer by design: privately hosted open-weight LLMs (no data leaves the host by default), prompt-injection and PII guardrails, signed and pinned agent cards with a kill switch, policy-as-code approval gates (OPA), a tamper-evident audit trail and an AI bill of materials, mapped to MITRE ATLAS, OWASP LLM Top 10, EU AI Act and NIST AI RMF."

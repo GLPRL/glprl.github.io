@@ -1,12 +1,17 @@
-# Skills shown in the "skills" section. Edit freely.
-# Each group becomes one block; items are shown as tags.
-- group: architecture
-  items: [Threat Modeling, Zero Trust, Secure Design Review, Cloud Security Architecture]
-- group: engineering
-  items: [Detection Engineering, Security Automation, IAM / PAM, Network Security]
-- group: domains
-  items: [ICS / OT Security, AI Security, Data Protection, AppSec]
-- group: frameworks
-  items: [NIST CSF, ISO 27001, IEC 62443, MITRE ATT&CK, NIS2, EU AI Act]
-- group: tooling
-  items: [Python, Bash, Git, Linux, Docker, AI Agents]
+# Skills shown in the "skills" section and on the CV. Edit freely.
+- group: AI & LLM security
+  items: [AI Agents, Agentic AI Security, LLM Guardrails, Prompt Injection Defense, PII Redaction (Presidio), AI Threat Modeling, AIBOM, A2A, MCP, Private LLM Deployment (LM Studio, LiteLLM), Policy-as-Code (OPA)]
+- group: Security architecture & risk
+  items: [HLD & LLD Design, Defense in Depth, Risk Assessment, Threat Modeling, Compensating Controls, Third-Party Risk, Network Segmentation, Zero Trust Architecture, Hardening]
+- group: Frameworks & standards
+  items: [CIS Controls, NIST CSF, ISO 27001, IEC 62443, MITRE ATT&CK, MITRE ATLAS, OWASP Top 10 for LLM, NIST AI RMF, EU AI Act, NIS2, GDPR]
+- group: Security tools
+  items: [Active Directory, QRadar, ArcSight, Sentinel, Trend Micro, IDM, CyberInt, Elastic, Portnox, ForeScout, Claroty, Cisco Firewall, PKI]
+- group: Platforms
+  items: [Defender 365, Purview, OPSWAT, Linux, Windows]
+- group: DevSecOps
+  items: [Docker, Git, GitHub Actions, Gitleaks, Trivy]
+- group: Testing & dev
+  items: [NVD, ExploitDB, Wireshark, Burp Suite, OWASP ZAP, Nmap, REST, n8n, Jira, ServiceNow, Sandboxes]
+- group: Programming
+  items: [C, C++, Java, Python, JavaScript, Assembly]

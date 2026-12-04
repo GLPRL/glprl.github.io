@@ -1,0 +1,52 @@
+:root { --red: #d91f30; --ink: #111; --mute: #5b5b5b; --rule: #e3e3e3; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+/* ── CV (A4) ───────────────────────────────────────────── */
+body.cv { font: 400 8.9pt/1.38 Inter, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff;
+  max-width: 210mm; margin: 0 auto; padding: 10mm 13mm 6mm; }
+@page { size: A4; margin: 0; }
+.cv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
+  padding-bottom: 4mm; border-bottom: 2.5px solid var(--ink); margin-bottom: 3mm; }
+.cv-head h1 { font: 800 22pt/1 "JetBrains Mono", monospace; margin: 0; letter-spacing: -.02em; }
+.cv-role { margin: 2mm 0 0; color: var(--red); font: 700 10.5pt "JetBrains Mono", monospace; }
+.cv-links { list-style: none; margin: 0; padding: 0; text-align: right; font: 400 8.4pt/1.6 "JetBrains Mono", monospace; }
+.cv-links span { color: var(--red); display: inline-block; min-width: 1.6em; }
+.cv h2 { font: 700 9pt "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--red);
+  margin: 3.4mm 0 1.8mm; padding-bottom: .9mm; border-bottom: 1px solid var(--rule); }
+.cv h2::before { content: "// "; color: #bbb; }
+.cv-job { margin-bottom: 2.6mm; break-inside: avoid; }
+.cv-job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.cv-job h3 { margin: 0 0 1mm; font-size: 10.4pt; font-weight: 700; }
+.cv-job h3 span { font-weight: 500; color: var(--mute); }
+.cv-date { font: 400 8.4pt "JetBrains Mono", monospace; color: var(--mute); white-space: nowrap; }
+.cv-job ul { margin: 0; padding-left: 4mm; }
+.cv-job li { margin-bottom: .3mm; }
+.cv-job li::marker { color: var(--red); }
+.cv-job p { margin: 0; }
+.cv-skills { display: grid; grid-template-columns: 40mm 1fr; gap: 1mm 4mm; margin: 0; }
+.cv-skills dt { font-weight: 600; }
+.cv-skills dd { margin: 0; color: #222; }
+.cv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.cv-plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 1mm; }
+.cv-plain li { color: var(--mute); }
+.cv-plain b { color: var(--ink); }
+@media screen { body.cv { box-shadow: 0 0 0 1px var(--rule); margin: 2rem auto; } html:has(body.cv) { background: #f4f4f4; } }
+
+/* ── link-preview card (1200x630) ──────────────────────── */
+body.og { width: 1200px; height: 630px; overflow: hidden; background: #070707; }
+.og-card { position: relative; width: 1200px; height: 630px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 90px; color: #e8e3e3; font-family: "JetBrains Mono", monospace;
+  background: radial-gradient(ellipse at 20% 0%, #2a0c10 0%, #070707 60%); border-left: 10px solid #ff2a3d; }
+.og-grid { position: absolute; inset: 0; opacity: .25;
+  background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.6) 2px 3px); }
+.og-text { position: relative; }
+.og-prompt { margin: 0 0 18px; font-size: 26px; color: #bbb; }
+.og-prompt span { color: #ff2a3d; }
+.og-card h1 { margin: 0; font-size: 104px; line-height: 1; font-weight: 800; color: #fff; letter-spacing: -.03em;
+  text-shadow: 0 0 28px rgba(255, 42, 61, .55); }
+.og-role { margin: 22px 0 8px; font-size: 38px; color: #ff2a3d; }
+.og-tag { margin: 0; font-size: 26px; color: #8d8283; max-width: 680px; }
+.og-url { margin: 40px 0 0; font-size: 22px; color: #fff; }
+.og-avatar { position: relative; width: 260px; height: 260px; border-radius: 10px; border: 1px solid #3a2224;
+  box-shadow: 0 0 70px -10px rgba(255, 42, 61, .6); }

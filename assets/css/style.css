@@ -273,3 +273,59 @@ main { width: min(1100px, 100% - 2 * var(--space)); margin-inline: auto; }
 .form-status.err { color: var(--accent); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 560px) { .contact-form { grid-template-columns: 1fr; } }
+
+/* ── experience (git log) ───────────────────────────────── */
+.exp-grid { display: grid; grid-template-columns: 1fr minmax(240px, 320px); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.gitlog { list-style: none; margin: 0; padding: 0; position: relative; }
+.gitlog::before { content: ""; position: absolute; left: 6px; top: .6rem; bottom: .6rem; width: 2px; background: linear-gradient(var(--accent), var(--line)); }
+.commit { position: relative; padding: 0 0 2.2rem 2.2rem; }
+.commit::before {
+  content: ""; position: absolute; left: 0; top: .45rem; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--dim);
+}
+.commit.head::before { border-color: var(--accent); background: var(--accent); box-shadow: var(--glow); }
+.commit-meta { display: flex; flex-wrap: wrap; gap: .7rem; font-size: .8em; }
+.hash { color: var(--warn); }
+.ref { color: var(--accent); }
+.commit h3 { margin: .3rem 0 .7rem; font-size: var(--step-1); color: #fff; font-weight: 600; }
+.commit .at { color: var(--accent); font-weight: 400; }
+.commit ul { margin: 0; padding-left: 1.1em; list-style: "- "; color: var(--text); font-size: .92em; }
+.commit li { margin-bottom: .35rem; }
+.commit li::marker { color: var(--dim); }
+.exp-side { display: grid; gap: 1rem; position: sticky; top: 5rem; }
+.side-card { padding: 1.1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.side-card h3 { margin: 0 0 .8rem; font-size: .85em; font-weight: 400; color: var(--dim); }
+.side-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.side-card li { display: grid; gap: .1rem; font-size: .88em; }
+.side-card b { color: #fff; font-weight: 600; }
+.side-card .dim { font-size: .9em; }
+.exp-side .btn { text-align: center; }
+@media (max-width: 860px) { .exp-grid { grid-template-columns: 1fr; } .exp-side { position: static; } }
+
+/* ── terminal ───────────────────────────────────────────── */
+.cta button.btn { font: inherit; cursor: pointer; }
+.term-btn {
+  font: inherit; font-weight: 800; color: var(--accent); background: transparent; cursor: pointer;
+  border: 1px solid rgba(255,42,61,.5); border-radius: 4px; padding: .05em .45em;
+}
+.term-btn:hover { box-shadow: var(--glow); }
+.term { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: var(--space);
+  background: rgba(0,0,0,.6); backdrop-filter: blur(4px); animation: fadeIn .2s ease; }
+.term[hidden] { display: none; }
+@keyframes fadeIn { from { opacity: 0; } }
+.term-win { width: min(820px, 100%); height: min(560px, 85svh); display: flex; flex-direction: column;
+  background: #0a0a0a; border: 1px solid rgba(255,42,61,.45); border-radius: 8px;
+  box-shadow: 0 30px 80px -20px rgba(255,42,61,.45); overflow: hidden; }
+.term-bar { display: flex; align-items: center; gap: 1rem; padding: .55rem .9rem; border-bottom: 1px solid var(--line); font-size: .8em; background: #111; }
+.dots-ui { display: flex; gap: .4rem; }
+.dots-ui i { width: 11px; height: 11px; border-radius: 50%; background: #333; }
+.dots-ui i:first-child { background: var(--accent); }
+.term-close { margin-left: auto; background: none; border: 0; color: var(--dim); font: inherit; cursor: pointer; }
+.term-close:hover { color: var(--accent); }
+.term-out { flex: 1; overflow-y: auto; padding: 1rem 1.1rem .3rem; font-size: .88em; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.term-out .cmd { color: #fff; }
+.term-out .err { color: var(--accent); }
+.term-out a { text-decoration: underline; text-underline-offset: 3px; }
+.term-line { display: flex; gap: .6rem; align-items: center; padding: .4rem 1.1rem 1rem; font-size: .88em; }
+.term-line label { white-space: nowrap; }
+.term-line input { flex: 1; min-width: 0; font: inherit; color: #fff; background: transparent; border: 0; outline: none; caret-color: var(--accent); }

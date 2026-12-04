@@ -1,0 +1,18 @@
+---
+layout: print
+title: Preview card
+permalink: /og-card/
+body_class: og
+sitemap: false
+---
+<div class="og-card">
+  <div class="og-grid" aria-hidden="true"></div>
+  <div class="og-text">
+    <p class="og-prompt"><span>{{ site.github_username | downcase }}@github</span>:~$ whoami</p>
+    <h1>{{ site.name }}</h1>
+    <p class="og-role">&gt; {{ site.role }}</p>
+    <p class="og-tag">{{ site.tagline }}</p>
+    <p class="og-url">{{ site.url | remove: 'https://' }}</p>
+  </div>
+  <img class="og-avatar" src="https://avatars.githubusercontent.com/{{ site.github_username }}?s=400" alt="">
+</div>

@@ -6,8 +6,15 @@
   brochure: /assets/docs/CBRBRKR_Brochure.pdf
   cover: /assets/docs/cbrbrkr-cover.jpg
   description: |
-    A security platform built on AI agents, covering four areas that usually
-    live in separate tools.
+    A multi-agent AI platform for cyber defense. A supervisory orchestrator
+    coordinates specialized agents across SecOps, threat intelligence,
+    detection engineering, AppSec and compliance.
+
+    The AI layer is secured by design: privately hosted open-weight LLMs (no
+    data leaves the host by default), prompt-injection and PII guardrails,
+    signed and pinned agent cards with a kill switch, OPA policy-as-code
+    approval gates, a tamper-evident audit trail and an AI bill of materials,
+    mapped to MITRE ATLAS, OWASP LLM Top 10, EU AI Act and NIST AI RMF.
   modules:
     - "Threat intelligence: collection, enrichment and correlation to actors and TTPs"
     - "Threat hunting: hypothesis-driven hunts across the environment"

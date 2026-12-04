@@ -1,0 +1,59 @@
+---
+layout: print
+title: CV
+permalink: /cv/
+body_class: cv
+---
+<header class="cv-head">
+  <div>
+    <h1>{{ site.name }}</h1>
+    <p class="cv-role">{{ site.role | capitalize }}</p>
+  </div>
+  <ul class="cv-links">
+    <li><span>web</span> {{ site.url | remove: 'https://' }}</li>
+    {% if site.contact.linkedin != "" %}<li><span>in</span> {{ site.contact.linkedin | remove: 'https://' | remove: 'www.' | remove_last: '/' }}</li>{% endif %}
+    {% if site.contact.github != "" %}<li><span>gh</span> {{ site.contact.github | remove: 'https://' }}</li>{% endif %}
+    {% if site.contact.email != "" %}<li><span>@</span> {{ site.contact.email }}</li>{% endif %}
+  </ul>
+</header>
+
+<section>
+  <h2>Experience</h2>
+  {% for job in site.data.cv.experience %}
+  <div class="cv-job">
+    <div class="cv-job-head">
+      <h3>{{ job.role }} <span>· {{ job.org }}</span></h3>
+      <span class="cv-date">{{ job.period }}</span>
+    </div>
+    <ul>{% for p in job.points %}<li>{{ p }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Project</h2>
+  <div class="cv-job">
+    <div class="cv-job-head"><h3>{{ site.data.cv.project.name }}</h3></div>
+    <p>{{ site.data.cv.project.text }}</p>
+  </div>
+</section>
+
+<section>
+  <h2>Technical skills</h2>
+  <dl class="cv-skills">
+    {% for g in site.data.skills %}
+    <dt>{{ g.group }}</dt><dd>{{ g.items | join: ", " }}</dd>
+    {% endfor %}
+  </dl>
+</section>
+
+<div class="cv-cols">
+  <section>
+    <h2>Education</h2>
+    <ul class="cv-plain">{% for e in site.data.cv.education %}<li><b>{{ e.name }}</b> · {{ e.org }}</li>{% endfor %}</ul>
+  </section>
+  <section>
+    <h2>Certifications &amp; training</h2>
+    <ul class="cv-plain">{% for c in site.data.cv.certifications %}<li><b>{{ c.name }}</b> · {{ c.detail }}</li>{% endfor %}</ul>
+  </section>
+</div>

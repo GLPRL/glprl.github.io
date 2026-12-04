@@ -14,7 +14,8 @@ layout: default
   </div>
   <div class="cta">
     <a class="btn" href="#projects">./view_projects</a>
-    <a class="btn ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">open github ↗</a>
+    <a class="btn ghost" href="{{ site.cv_pdf | relative_url }}" target="_blank" rel="noopener">./resume.pdf</a>
+    <button class="btn ghost" type="button" data-open-term>&gt;_ terminal</button>
   </div>
   <a class="scroll-hint" href="#about" aria-label="Scroll to about">▼</a>
 </section>
@@ -32,8 +33,44 @@ layout: default
   </div>
 </section>
 
+<section id="experience" class="section reveal">
+  <h2><span class="num">02.</span> git log --career</h2>
+  <div class="exp-grid">
+    <ol class="gitlog">
+      {% for job in site.data.cv.experience %}
+      <li class="commit{% if job.current %} head{% endif %}">
+        <div class="commit-meta">
+          <span class="hash">{{ job.hash }}</span>
+          {% if job.current %}<span class="ref">(HEAD -&gt; now)</span>{% endif %}
+          <span class="dim">{{ job.period }}</span>
+        </div>
+        <h3>{{ job.role }} <span class="at">@ {{ job.org }}</span></h3>
+        <ul>
+          {% for p in job.points %}<li>{{ p }}</li>{% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ol>
+    <aside class="exp-side">
+      <div class="side-card">
+        <h3>// education</h3>
+        <ul>
+          {% for e in site.data.cv.education %}<li><b>{{ e.name }}</b><span class="dim">{{ e.org }}</span></li>{% endfor %}
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>// certifications &amp; training</h3>
+        <ul>
+          {% for c in site.data.cv.certifications %}<li><b>{{ c.name }}</b><span class="dim">{{ c.detail }}</span></li>{% endfor %}
+        </ul>
+      </div>
+      <a class="btn" href="{{ site.cv_pdf | relative_url }}" target="_blank" rel="noopener">./resume.pdf</a>
+    </aside>
+  </div>
+</section>
+
 <section id="projects" class="section reveal">
-  <h2><span class="num">02.</span> ls ./projects</h2>
+  <h2><span class="num">03.</span> ls ./projects</h2>
   {% for f in site.data.featured %}
   <article class="featured{% if f.cover %} has-cover{% endif %}">
     <div class="featured-body">
@@ -72,7 +109,7 @@ layout: default
 </section>
 
 <section id="skills" class="section reveal">
-  <h2><span class="num">03.</span> skills --list</h2>
+  <h2><span class="num">04.</span> skills --list</h2>
   <div class="skills">
     {% for group in site.data.skills %}
     <div class="skill-group">
@@ -91,7 +128,7 @@ layout: default
 </section>
 
 <section id="contact" class="section reveal">
-  <h2><span class="num">04.</span> ./contact.sh</h2>
+  <h2><span class="num">05.</span> ./contact.sh</h2>
   <p class="contact-lead">Best ways to reach me:</p>
   <ul class="contact">
     {% for link in site.contact %}{% if link[1] != "" %}
