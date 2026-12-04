@@ -1,5 +1,5 @@
 Contact: https://www.linkedin.com/in/gal-pearl/
 Contact: https://github.com/GLPRL
-Expires: 2040-12-31T23:59:59.000Z
+Expires: 2027-12-04T00:00:00.000Z
 Preferred-Languages: en, he
 Canonical: https://glprl.github.io/.well-known/security.txt

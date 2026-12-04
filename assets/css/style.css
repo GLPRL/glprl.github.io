@@ -329,3 +329,5 @@ main { width: min(1100px, 100% - 2 * var(--space)); margin-inline: auto; }
 .term-line { display: flex; gap: .6rem; align-items: center; padding: .4rem 1.1rem 1rem; font-size: .88em; }
 .term-line label { white-space: nowrap; }
 .term-line input { flex: 1; min-width: 0; font: inherit; color: #fff; background: transparent; border: 0; outline: none; caret-color: var(--accent); }
+.card.archived { border-style: dashed; }
+.card.archived .top span:first-child { color: var(--warn); }

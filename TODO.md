@@ -9,3 +9,6 @@
 
   Formspree emails messages to the address on your Formspree account; that
   address never appears on the site.
+
+- [ ] **Renew `.well-known/security.txt` before it expires** (`Expires:` line,
+      currently 2027-12-04). Move the date forward a year and push.

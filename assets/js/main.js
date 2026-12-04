@@ -124,8 +124,8 @@
     const desc = (pin && pin.description) || r.description || "no description yet.";
     const tags = (pin && pin.tags) || r.topics || [];
     return `
-      <a class="card${pin ? " pinned" : ""}" href="${esc(r.homepage || r.html_url)}" target="_blank" rel="noopener">
-        <div class="top"><span>${pin ? "★ pinned" : "📁 repo"}</span><span>${esc(ago(r.pushed_at))}</span></div>
+      <a class="card${pin ? " pinned" : ""}${r.archived ? " archived" : ""}" href="${esc(r.homepage || r.html_url)}" target="_blank" rel="noopener">
+        <div class="top"><span>${pin ? "★ pinned" : r.archived ? "🗄 archived" : "📁 repo"}</span><span>${esc(ago(r.pushed_at))}</span></div>
         <h3>${esc(r.name)}</h3>
         <p>${esc(desc)}</p>
         ${tags.length ? `<div class="tags">${tags.slice(0, 5).map((t) => `<span>#${esc(t)}</span>`).join("")}</div>` : ""}
@@ -147,7 +147,6 @@
     const list = repos
       .filter((r) => !hidden.has(r.name.toLowerCase()))
       .filter((r) => !(cfg.hideForks && r.fork) || pinMap.has(r.name.toLowerCase()))
-      .filter((r) => !r.archived || pinMap.has(r.name.toLowerCase()))
       .sort((a, b) => {
         const pa = pinMap.has(a.name.toLowerCase()), pb = pinMap.has(b.name.toLowerCase());
         if (pa !== pb) return pb - pa;
