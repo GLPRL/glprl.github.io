@@ -101,9 +101,55 @@
   const canvas = $("#bg");
   if (canvas && !reduceMotion) {
     const ctx = canvas.getContext("2d");
-    const glyphs = "01アイウエオカキクケコサシスセソ<>/{}[]$#_=+*".split("");
     const size = 16;
     let cols, drops, w, h;
+
+    /* Rune glyphs: original angular shapes generated here (no font, no
+       borrowed artwork). Each rune is 1–3 straight strokes on a 3×4 grid,
+       usually hung from an upright stave, like carved runic letters. */
+    const runes = (() => {
+      let seed = 1337;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const X = [3, 8, 13], Y = [2, 6, 10, 14];
+      const pick = (a) => a[(rnd() * a.length) | 0];
+      const set = [];
+      for (let n = 0; n < 48; n++) {
+        const lines = [];
+        const sx = rnd() < 0.75 ? X[1] : pick([X[0], X[2]]);
+        if (rnd() < 0.8) lines.push([sx, Y[0], sx, Y[3]]);            // the stave
+        const strokes = 1 + ((rnd() * 3) | 0);
+        for (let k = 0; k < strokes; k++) {
+          const x1 = pick(X), y1 = pick(Y);
+          let x2 = pick(X), y2 = pick(Y);
+          if (x1 === x2 && y1 === y2) { x2 = x1 === X[0] ? X[2] : X[0]; }
+          if (x1 === x2 && Math.abs(y1 - y2) > 8) y2 = y1 + (y2 > y1 ? 4 : -4); // keep verticals short
+          lines.push([x1, y1, x2, y2]);
+        }
+        set.push(lines);
+      }
+      return set;
+    })();
+    // Pre-render every rune in each colour once (fast drawImage per frame).
+    let sprites = {};
+    const buildSprites = (dpr) => {
+      const styles = { base: ["#8a1420", 0], hot: ["#ff2a3d", 6], white: ["#ffffff", 8] };
+      sprites = {};
+      for (const [name, [color, blur]] of Object.entries(styles)) {
+        sprites[name] = runes.map((lines) => {
+          const c = document.createElement("canvas");
+          c.width = (size + 8) * dpr; c.height = (size + 8) * dpr;
+          const g = c.getContext("2d");
+          g.scale(dpr, dpr); g.translate(4, 4);
+          g.strokeStyle = color; g.lineWidth = 1.6; g.lineCap = "square"; g.lineJoin = "miter";
+          if (blur) { g.shadowColor = "#ff2a3d"; g.shadowBlur = blur; }
+          g.beginPath();
+          for (const [a, b, c2, d] of lines) { g.moveTo(a, b); g.lineTo(c2, d); }
+          g.stroke();
+          return c;
+        });
+      }
+    };
+    const rune = (kind) => sprites[kind][(Math.random() * runes.length) | 0];
     const resize = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = innerWidth; h = innerHeight;
@@ -112,6 +158,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cols = Math.ceil(w / size);
       drops = Array.from({ length: cols }, () => Math.random() * -h / size);
+      buildSprites(dpr);
     };
     resize();
     addEventListener("resize", resize);
@@ -122,7 +169,6 @@
       last = t;
       ctx.fillStyle = "rgba(7, 7, 7, 0.12)";
       ctx.fillRect(0, 0, w, h);
-      ctx.font = `${size - 2}px JetBrains Mono, monospace`;
       const live = !fxOff() && t - mouse.moved < 1200; // cursor moved recently
       if (live) {
         // start a stream at the cursor: the column under it begins falling from there
@@ -135,8 +181,8 @@
         const x = i * size, y = drops[i] * size;
         const near = live && Math.hypot(x - mouse.x, y - mouse.y) < 140;
         if (!near && Math.random() > 0.35) continue; // sparse, except near the cursor
-        ctx.fillStyle = near ? (Math.random() > 0.5 ? "#ffffff" : "#ff2a3d") : Math.random() > 0.96 ? "#ffffff" : "#8a1420";
-        ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], x, y);
+        const kind = near ? (Math.random() > 0.5 ? "white" : "hot") : Math.random() > 0.96 ? "white" : "base";
+        ctx.drawImage(rune(kind), x - 4, y - size - 4, size + 8, size + 8);
         if (y > h && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;
       }
