@@ -1,6 +1,6 @@
 # ── Site settings ────────────────────────────────────────────
 # Edit these values; everything on the page reads from here.
-title: "GLPRL"
+title: "Gal Pearl"
 description: "Security architect and engineer. Enterprise and OT security. Building CBRBRKR: threat intel, threat hunting, AI security and agentic XDR."
 url: "https://glprl.github.io"
 baseurl: ""
@@ -9,7 +9,7 @@ baseurl: ""
 github_username: GLPRL
 
 # Hero section
-name: "GLPRL"                # TODO: your real name, if you want it shown
+name: "Gal Pearl"
 role: "security architect & engineer"
 tagline: "Enterprise and OT security. Currently building CBRBRKR."
 
@@ -28,6 +28,10 @@ about: |
 
   Right now most of my time goes into **CBRBRKR**, an agent-based platform for
   threat intelligence, threat hunting, AI security and XDR.
+
+# Formspree form ID for the contact form (the part after /f/ in your
+# Formspree endpoint, e.g. "xyzabcde"). Leave empty to hide the form.
+formspree_id: ""
 
 # Contact links. Leave a value empty ("") to hide it.
 contact:

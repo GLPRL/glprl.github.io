@@ -3,6 +3,8 @@
 - name: CBRBRKR
   summary: "Threat intelligence, threat hunting, AI security and agentic XDR."
   link: ""
+  brochure: /assets/docs/CBRBRKR_Brochure.pdf
+  cover: /assets/docs/cbrbrkr-cover.jpg
   description: |
     A security platform built on AI agents, covering four areas that usually
     live in separate tools.

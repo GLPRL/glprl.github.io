@@ -211,3 +211,32 @@
          <p class="dim">browse the repos directly: <a href="https://github.com/${esc(cfg.user)}?tab=repositories" target="_blank" rel="noopener">github.com/${esc(cfg.user)}</a></p>`;
     });
 })();
+
+/* ── contact form (Formspree, submitted in place) ───────── */
+(() => {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  const status = document.getElementById("form-status");
+  const btn = form.querySelector("button[type=submit]");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    status.className = "form-status";
+    status.textContent = "sending...";
+    try {
+      const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!r.ok) {
+        const data = await r.json().catch(() => ({}));
+        throw new Error((data.errors || []).map((x) => x.message).join(", ") || `HTTP ${r.status}`);
+      }
+      form.reset();
+      status.className = "form-status ok";
+      status.textContent = "> message sent. I'll get back to you.";
+    } catch (err) {
+      status.className = "form-status err";
+      status.textContent = `! couldn't send (${err.message}). try LinkedIn instead.`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();

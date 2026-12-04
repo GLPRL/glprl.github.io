@@ -4,6 +4,7 @@ layout: default
 <section class="hero">
   <p class="prompt"><span class="accent">{{ site.github_username | downcase }}@github</span>:<span class="blue">~</span>$ <span id="typed" data-text="whoami"></span><span class="cursor">▋</span></p>
   <h1 class="glitch" data-text="{{ site.name }}">{{ site.name }}</h1>
+  <p class="handle dim">aka {{ site.github_username }}</p>
   <p class="role">&gt; {{ site.role }}</p>
   <p class="tagline">{{ site.tagline }}</p>
   <div class="stats" id="stats" aria-live="polite">
@@ -34,7 +35,8 @@ layout: default
 <section id="projects" class="section reveal">
   <h2><span class="num">02.</span> ls ./projects</h2>
   {% for f in site.data.featured %}
-  <article class="featured">
+  <article class="featured{% if f.cover %} has-cover{% endif %}">
+    <div class="featured-body">
     <div class="featured-head">
       <span class="badge">★ featured</span>
       {% if f.link and f.link != "" %}<a href="{{ f.link }}" target="_blank" rel="noopener" class="dim">view ↗</a>{% endif %}
@@ -48,6 +50,18 @@ layout: default
     </ul>
     {% endif %}
     {% if f.tags %}<div class="tags">{% for t in f.tags %}<span>#{{ t }}</span>{% endfor %}</div>{% endif %}
+    {% if f.brochure %}
+    <div class="cta featured-cta">
+      <a class="btn" href="{{ f.brochure | relative_url }}" target="_blank" rel="noopener">./brochure.pdf</a>
+      <a class="btn ghost" href="{{ f.brochure | relative_url }}" download>download ↓</a>
+    </div>
+    {% endif %}
+    </div>
+    {% if f.cover %}
+    <a class="featured-cover" href="{{ f.brochure | default: f.link | relative_url }}" target="_blank" rel="noopener" aria-label="Open the {{ f.name }} brochure">
+      <img src="{{ f.cover | relative_url }}" alt="{{ f.name }} brochure cover" width="520" height="735" loading="lazy">
+    </a>
+    {% endif %}
   </article>
   {% endfor %}
   <h3 class="subhead">// public repos</h3>
@@ -88,4 +102,17 @@ layout: default
     </li>
     {% endif %}{% endfor %}
   </ul>
+  {% if site.formspree_id and site.formspree_id != "" %}
+  <form class="contact-form" id="contact-form" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST">
+    <p class="dim form-title">// or send a message</p>
+    <label><span>name</span><input type="text" name="name" required autocomplete="name"></label>
+    <label><span>email</span><input type="email" name="email" required autocomplete="email"></label>
+    <label class="full"><span>message</span><textarea name="message" rows="5" required></textarea></label>
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="form-foot full">
+      <button class="btn" type="submit">./send</button>
+      <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+  {% endif %}
 </section>
