@@ -1,0 +1,26 @@
+---
+layout: default
+title: 404
+permalink: /404.html
+---
+<section class="notfound">
+  <div class="nf-box">
+    <p class="nf-line"><span class="accent">{{ site.github_username | downcase }}@github</span>:~$ cd <span class="nf-path" id="nf-path">/this-page</span></p>
+    <p class="nf-line nf-err">bash: cd: <span class="nf-path" id="nf-path-err">404</span>: No such file or directory</p>
+    <p class="nf-line"><span class="accent">{{ site.github_username | downcase }}@github</span>:~$ ls</p>
+    <ul class="nf-ls">
+      <li><a href="{{ '/' | relative_url }}#about">about/</a></li>
+      <li><a href="{{ '/' | relative_url }}#experience">experience/</a></li>
+      <li><a href="{{ '/' | relative_url }}#projects">projects/</a></li>
+      <li><a href="{{ '/' | relative_url }}#skills">skills/</a></li>
+      <li><a href="{{ '/' | relative_url }}#contact">contact/</a></li>
+      <li><a href="{{ site.cv_pdf | relative_url }}">resume.pdf</a></li>
+    </ul>
+    <p class="nf-line"><span class="accent">{{ site.github_username | downcase }}@github</span>:~$ <span class="cursor">▋</span></p>
+  </div>
+  <h1 class="nf-code glitch" data-text="404">404</h1>
+  <div class="cta">
+    <a class="btn" href="{{ '/' | relative_url }}">cd ~</a>
+    <button class="btn ghost" type="button" data-open-term>&gt;_ terminal</button>
+  </div>
+</section>

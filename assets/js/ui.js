@@ -31,7 +31,9 @@
 
 /* ── interactive terminal ───────────────────────────────── */
 (() => {
-  const S = window.SITE || {};
+  const S = window.SITE || (() => {
+    try { return JSON.parse(document.getElementById("site-data").textContent); } catch (_) { return {}; }
+  })();
   const term = document.getElementById("term");
   if (!term) return;
   const out = document.getElementById("term-out");
@@ -40,7 +42,13 @@
   const user = (S.user || "user").toLowerCase();
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text || href)}</a>`;
+  const safeUrl = (u) => {
+    try {
+      const x = new URL(String(u), location.href);
+      return x.protocol === "https:" || x.protocol === "http:" ? x.href : "#";
+    } catch (_) { return "#"; }
+  };
+  const link = (href, text) => `<a href="${esc(safeUrl(href))}" target="_blank" rel="noopener">${esc(text || href)}</a>`;
   const print = (html, cls = "") => {
     const d = document.createElement("div");
     if (cls) d.className = cls;
@@ -89,7 +97,7 @@
       return `opening ${link(featured.brochure, "CBRBRKR_Brochure.pdf")}`;
     }],
     contact: ["ways to reach me", () => contacts.map(([k, v]) =>
-      `  ${k.padEnd(10)}${k === "email" ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : link(v)}`).join("\n")],
+      `  ${k.padEnd(10)}${k === "email" ? `<a href="mailto:${esc(encodeURI(v))}">${esc(v)}</a>` : link(v)}`).join("\n")],
     ls: ["list page sections", () => "about/  experience/  projects/  skills/  contact/"],
     cd: ["jump to a section, e.g. cd skills", (args) => {
       const id = (args[0] || "").replace(/\/$/, "");
@@ -156,5 +164,15 @@
     if (e.key === "Escape" && !term.hidden) close();
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
     if (e.key === "`" && term.hidden && !typing) { e.preventDefault(); open(); }
+  });
+})();
+
+/* ── 404: show the path that was asked for ───────────────── */
+(() => {
+  let path = location.pathname;
+  try { path = decodeURIComponent(path); } catch (_) { /* keep raw */ }
+  ["nf-path", "nf-path-err"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = path; // textContent: the path is never parsed as HTML
   });
 })();

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="no-js">
 <head>
-  <script>document.documentElement.classList.remove("no-js")</script>
   <meta charset="utf-8">
+  {% include csp.html %}
+  <script src="{{ '/assets/js/early.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ site.description }}">
@@ -17,9 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ site.url }}{{ site.og_image }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80' font-family='monospace' fill='%23ff2a3d'>&gt;_</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
@@ -27,13 +27,13 @@
   <div class="scanlines" aria-hidden="true"></div>
 
   <nav class="nav">
-    <a class="brand" href="#top">~/{{ site.github_username | downcase }}<span class="cursor">_</span></a>
+    <a class="brand" href="{{ '/' | relative_url }}#top">~/{{ site.github_username | downcase }}<span class="cursor">_</span></a>
     <ul>
-      <li><a href="#about"><span class="dim">01.</span>about</a></li>
-      <li><a href="#experience"><span class="dim">02.</span>experience</a></li>
-      <li><a href="#projects"><span class="dim">03.</span>projects</a></li>
-      <li><a href="#skills"><span class="dim">04.</span>skills</a></li>
-      <li><a href="#contact"><span class="dim">05.</span>contact</a></li>
+      <li><a href="{{ '/' | relative_url }}#about"><span class="dim">01.</span>about</a></li>
+      <li><a href="{{ '/' | relative_url }}#experience"><span class="dim">02.</span>experience</a></li>
+      <li><a href="{{ '/' | relative_url }}#projects"><span class="dim">03.</span>projects</a></li>
+      <li><a href="{{ '/' | relative_url }}#skills"><span class="dim">04.</span>skills</a></li>
+      <li><a href="{{ '/' | relative_url }}#contact"><span class="dim">05.</span>contact</a></li>
       <li><button class="term-btn" type="button" data-open-term aria-label="Open terminal" title="Open terminal (press `)">&gt;_</button></li>
     </ul>
   </nav>
@@ -61,23 +61,21 @@
     </div>
   </div>
 
-  <script>
-    window.SITE = {
-      name: {{ site.name | jsonify }},
-      role: {{ site.role | jsonify }},
-      tagline: {{ site.tagline | jsonify }},
-      about: {{ site.about | markdownify | strip_html | strip | jsonify }},
-      cv: {{ site.data.cv | jsonify }},
-      cvPdf: {{ site.cv_pdf | relative_url | jsonify }},
-      skills: {{ site.data.skills | jsonify }},
-      featured: {{ site.data.featured | jsonify }},
-      contact: {{ site.contact | jsonify }},
-      user: {{ site.github_username | jsonify }},
-      hideRepos: {{ site.hide_repos | jsonify }},
-      hideForks: {{ site.hide_forks | jsonify }},
-      pinned: {{ site.data.projects | jsonify }}
-    };
-  </script>
+  <script type="application/json" id="site-data">{
+    "name": {{ site.name | jsonify | replace: "</", "<\/" }},
+    "role": {{ site.role | jsonify | replace: "</", "<\/" }},
+    "tagline": {{ site.tagline | jsonify | replace: "</", "<\/" }},
+    "about": {{ site.about | markdownify | strip_html | strip | jsonify | replace: "</", "<\/" }},
+    "cv": {{ site.data.cv | jsonify | replace: "</", "<\/" }},
+    "cvPdf": {{ site.cv_pdf | relative_url | jsonify | replace: "</", "<\/" }},
+    "skills": {{ site.data.skills | jsonify | replace: "</", "<\/" }},
+    "featured": {{ site.data.featured | jsonify | replace: "</", "<\/" }},
+    "contact": {{ site.contact | jsonify | replace: "</", "<\/" }},
+    "user": {{ site.github_username | jsonify | replace: "</", "<\/" }},
+    "hideRepos": {{ site.hide_repos | jsonify | replace: "</", "<\/" }},
+    "hideForks": {{ site.hide_forks | jsonify | replace: "</", "<\/" }},
+    "pinned": {{ site.data.projects | jsonify | replace: "</", "<\/" }}
+  }</script>
   <script src="{{ '/assets/js/ui.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>

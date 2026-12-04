@@ -1,0 +1,10 @@
+{%- comment -%}
+  Content Security Policy. GitHub Pages can't send response headers, so it is
+  set here as a meta tag. Everything is served from this site except:
+    api.github.com               live repos and profile stats
+    avatars.githubusercontent.com  profile picture
+    formspree.io                 contact form (allowed only once formspree_id is set)
+  frame-ancestors, report-uri and sandbox only work as real headers.
+{%- endcomment -%}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; connect-src https://api.github.com{% if site.formspree_id and site.formspree_id != "" %} https://formspree.io{% endif %}; form-action {% if site.formspree_id and site.formspree_id != "" %}https://formspree.io{% else %}'none'{% endif %}; manifest-src 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">

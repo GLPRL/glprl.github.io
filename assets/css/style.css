@@ -331,3 +331,14 @@ main { width: min(1100px, 100% - 2 * var(--space)); margin-inline: auto; }
 .term-line input { flex: 1; min-width: 0; font: inherit; color: #fff; background: transparent; border: 0; outline: none; caret-color: var(--accent); }
 .card.archived { border-style: dashed; }
 .card.archived .top span:first-child { color: var(--warn); }
+
+/* ── 404 ────────────────────────────────────────────────── */
+.notfound { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding-top: 5rem; }
+.nf-box { padding: clamp(1.2rem, 3vw, 2rem); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); max-width: 720px; }
+.nf-line { margin: 0 0 .4rem; overflow-wrap: anywhere; }
+.nf-err { color: var(--accent); margin-bottom: 1.2rem; }
+.nf-path { color: #fff; }
+.nf-ls { list-style: none; margin: 0 0 1.2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+.nf-ls a { color: var(--accent-2); }
+.nf-ls a:hover { color: var(--accent); }
+.nf-code { font-size: clamp(4rem, 3rem + 10vw, 10rem); line-height: 1; margin: 0; color: #fff; text-shadow: var(--glow); }

@@ -1,6 +1,9 @@
 (() => {
   "use strict";
-  const cfg = window.SITE || {};
+  const cfg = (() => {
+    try { return JSON.parse(document.getElementById("site-data").textContent); } catch (_) { return {}; }
+  })();
+  window.SITE = cfg;
   const $ = (s) => document.querySelector(s);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const API = "https://api.github.com";
@@ -18,6 +21,16 @@
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Only http(s) links reach an href (CWE-79: blocks javascript:/data: URLs
+  // from API data or a tampered cache). The CSP also blocks javascript: URLs.
+  const safeUrl = (u) => {
+    try {
+      const x = new URL(String(u), location.href);
+      return x.protocol === "https:" || x.protocol === "http:" ? x.href : "#";
+    } catch (_) { return "#"; }
+  };
+  const num = (n) => (Number.isFinite(Number(n)) ? Number(n) : 0);
 
   const ago = (d) => {
     const s = (Date.now() - new Date(d)) / 1000;
@@ -87,6 +100,14 @@
     requestAnimationFrame(draw);
   }
 
+  /* ── avatar fallback (replaces an inline onerror, which the CSP blocks) ── */
+  const av = $("#avatar");
+  if (av) {
+    const drop = () => av.parentElement && av.parentElement.remove();
+    av.addEventListener("error", drop);
+    if (av.complete && av.naturalWidth === 0) drop();
+  }
+
   /* ── GitHub data ───────────────────────────────────── */
   async function getJSON(url) {
     const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
@@ -120,19 +141,25 @@
     requestAnimationFrame(tick);
   };
 
+  // Colours are set through the CSSOM: the CSP blocks inline style attributes.
+  const paint = (root) => root.querySelectorAll("[data-color], [data-grow]").forEach((el) => {
+    if (el.dataset.color) el.style.background = el.dataset.color;
+    if (el.dataset.grow) el.style.flexGrow = el.dataset.grow;
+  });
+
   function cardHTML(r, pin) {
     const desc = (pin && pin.description) || r.description || "no description yet.";
     const tags = (pin && pin.tags) || r.topics || [];
     return `
-      <a class="card${pin ? " pinned" : ""}${r.archived ? " archived" : ""}" href="${esc(r.homepage || r.html_url)}" target="_blank" rel="noopener">
+      <a class="card${pin ? " pinned" : ""}${r.archived ? " archived" : ""}" href="${esc(safeUrl(r.homepage || r.html_url))}" target="_blank" rel="noopener">
         <div class="top"><span>${pin ? "★ pinned" : r.archived ? "🗄 archived" : "📁 repo"}</span><span>${esc(ago(r.pushed_at))}</span></div>
         <h3>${esc(r.name)}</h3>
         <p>${esc(desc)}</p>
         ${tags.length ? `<div class="tags">${tags.slice(0, 5).map((t) => `<span>#${esc(t)}</span>`).join("")}</div>` : ""}
         <div class="meta">
-          ${r.language ? `<span><i class="lang-dot" style="background:${langColor(r.language)}"></i>${esc(r.language)}</span>` : ""}
-          <span>★ ${r.stargazers_count}</span>
-          <span>⑂ ${r.forks_count}</span>
+          ${r.language ? `<span><i class="lang-dot" data-color="${langColor(r.language)}"></i>${esc(r.language)}</span>` : ""}
+          <span>★ ${num(r.stargazers_count)}</span>
+          <span>⑂ ${num(r.forks_count)}</span>
         </div>
       </a>`;
   }
@@ -165,6 +192,7 @@
         .map((r) => cardHTML(r, pinMap.get(r.name.toLowerCase())))
         .join("");
       grid.querySelectorAll(".card").forEach((c, i) => (c.style.animationDelay = `${i * 50}ms`));
+      paint(grid);
     };
     if (langs.length > 1) {
       filters.innerHTML = ["all", ...langs].map((l, i) =>
@@ -187,19 +215,22 @@
     if (!entries.length) return;
     const total = entries.reduce((s, [, n]) => s + n, 0);
     $("#langbar").innerHTML = entries.map(([l, n]) =>
-      `<span style="flex-grow:${n};background:${langColor(l)}" title="${esc(l)}"></span>`).join("");
+      `<span data-grow="${n}" data-color="${langColor(l)}" title="${esc(l)}"></span>`).join("");
     $("#langlegend").innerHTML = entries.map(([l, n]) =>
-      `<li><i class="lang-dot" style="background:${langColor(l)}"></i>${esc(l)} <span>${Math.round((n / total) * 100)}%</span></li>`).join("");
+      `<li><i class="lang-dot" data-color="${langColor(l)}"></i>${esc(l)} <span>${Math.round((n / total) * 100)}%</span></li>`).join("");
+    paint($("#gh-langs"));
     $("#gh-langs").hidden = false;
   }
+
+  if (!$("#repo-grid")) return; // pages without the projects section (e.g. 404)
 
   loadGitHub()
     .then(({ user, repos }) => {
       const own = repos.filter((r) => !r.fork);
-      countUp($("#stat-repos"), user.public_repos);
-      countUp($("#stat-stars"), own.reduce((s, r) => s + r.stargazers_count, 0));
-      countUp($("#stat-followers"), user.followers);
-      if (user.avatar_url && $("#avatar")) $("#avatar").src = user.avatar_url + (user.avatar_url.includes("?") ? "&" : "?") + "s=400";
+      countUp($("#stat-repos"), num(user.public_repos));
+      countUp($("#stat-stars"), own.reduce((s, r) => s + num(r.stargazers_count), 0));
+      countUp($("#stat-followers"), num(user.followers));
+      if (user.avatar_url && $("#avatar") && safeUrl(user.avatar_url).startsWith("https://avatars.githubusercontent.com/")) $("#avatar").src = user.avatar_url + (user.avatar_url.includes("?") ? "&" : "?") + "s=400";
       if (user.bio) $("#gh-bio").textContent = `// github bio: ${user.bio}`;
       renderRepos(repos);
     })
