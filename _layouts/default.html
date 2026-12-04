@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="#070707">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80' font-family='monospace' fill='%23ff2a3d'>&gt;_</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a class="brand" href="#top">~/{{ site.github_username | downcase }}<span class="cursor">_</span></a>
+    <ul>
+      <li><a href="#about"><span class="dim">01.</span>about</a></li>
+      <li><a href="#projects"><span class="dim">02.</span>projects</a></li>
+      <li><a href="#skills"><span class="dim">03.</span>skills</a></li>
+      <li><a href="#contact"><span class="dim">04.</span>contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="top">
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <span class="dim">$</span> echo "© {{ site.time | date: '%Y' }} {{ site.name }}" <span class="dim">// built with jekyll, hosted on github pages</span>
+  </footer>
+
+  <script>
+    window.SITE = {
+      user: {{ site.github_username | jsonify }},
+      hideRepos: {{ site.hide_repos | jsonify }},
+      hideForks: {{ site.hide_forks | jsonify }},
+      pinned: {{ site.data.projects | jsonify }}
+    };
+  </script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

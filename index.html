@@ -1,0 +1,91 @@
+---
+layout: default
+---
+<section class="hero">
+  <p class="prompt"><span class="accent">{{ site.github_username | downcase }}@github</span>:<span class="blue">~</span>$ <span id="typed" data-text="whoami"></span><span class="cursor">▋</span></p>
+  <h1 class="glitch" data-text="{{ site.name }}">{{ site.name }}</h1>
+  <p class="role">&gt; {{ site.role }}</p>
+  <p class="tagline">{{ site.tagline }}</p>
+  <div class="stats" id="stats" aria-live="polite">
+    <span class="stat"><b id="stat-repos">--</b> repos</span>
+    <span class="stat"><b id="stat-stars">--</b> stars</span>
+    <span class="stat"><b id="stat-followers">--</b> followers</span>
+  </div>
+  <div class="cta">
+    <a class="btn" href="#projects">./view_projects</a>
+    <a class="btn ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">open github ↗</a>
+  </div>
+  <a class="scroll-hint" href="#about" aria-label="Scroll to about">▼</a>
+</section>
+
+<section id="about" class="section reveal">
+  <h2><span class="num">01.</span> cat about.md</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      {{ site.about | markdownify }}
+      <p class="gh-bio dim" id="gh-bio"></p>
+    </div>
+    <div class="avatar-wrap">
+      <img id="avatar" class="avatar" src="https://github.com/{{ site.github_username }}.png?size=400" alt="{{ site.name }} avatar" width="200" height="200" loading="lazy" onerror="this.parentElement.remove()">
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section reveal">
+  <h2><span class="num">02.</span> ls ./projects</h2>
+  {% for f in site.data.featured %}
+  <article class="featured">
+    <div class="featured-head">
+      <span class="badge">★ featured</span>
+      {% if f.link and f.link != "" %}<a href="{{ f.link }}" target="_blank" rel="noopener" class="dim">view ↗</a>{% endif %}
+    </div>
+    <h3>{{ f.name }}</h3>
+    <p class="featured-sub">{{ f.summary }}</p>
+    {{ f.description | markdownify }}
+    {% if f.modules %}
+    <ul class="modules">
+      {% for m in f.modules %}<li><span class="accent">›</span> {{ m }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if f.tags %}<div class="tags">{% for t in f.tags %}<span>#{{ t }}</span>{% endfor %}</div>{% endif %}
+  </article>
+  {% endfor %}
+  <h3 class="subhead">// public repos</h3>
+  <div class="filters" id="filters" role="toolbar" aria-label="Filter by language"></div>
+  <div class="grid" id="repo-grid">
+    <p class="dim loading">fetching repositories<span class="dots"></span></p>
+  </div>
+</section>
+
+<section id="skills" class="section reveal">
+  <h2><span class="num">03.</span> skills --list</h2>
+  <div class="skills">
+    {% for group in site.data.skills %}
+    <div class="skill-group">
+      <h3>// {{ group.group }}</h3>
+      <ul>
+        {% for item in group.items %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    <div class="skill-group" id="gh-langs" hidden>
+      <h3>// languages on github</h3>
+      <div class="langbar" id="langbar"></div>
+      <ul class="langlegend" id="langlegend"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section reveal">
+  <h2><span class="num">04.</span> ./contact.sh</h2>
+  <p class="contact-lead">Best ways to reach me:</p>
+  <ul class="contact">
+    {% for link in site.contact %}{% if link[1] != "" %}
+    <li>
+      <a href="{% if link[0] == 'email' %}mailto:{% endif %}{{ link[1] }}" {% unless link[0] == 'email' %}target="_blank" rel="noopener"{% endunless %}>
+        <span class="accent">&gt;</span> {{ link[0] }}<span class="dim"> → {{ link[1] | remove: 'https://' | remove: 'http://' | remove: 'www.' }}</span>
+      </a>
+    </li>
+    {% endif %}{% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,52 @@
+# ── Site settings ────────────────────────────────────────────
+# Edit these values; everything on the page reads from here.
+title: "GLPRL"
+description: "Security architect and engineer. Cloud, enterprise and OT security, and AI agents for security work."
+url: "https://glprl.github.io"
+baseurl: ""
+
+# Your GitHub username: projects and profile info load from it live.
+github_username: GLPRL
+
+# Hero section
+name: "GLPRL"                # TODO: your real name, if you want it shown
+role: "security architect & engineer"
+tagline: "Cloud, enterprise and OT security. Currently building AI agents for security work."
+
+# About section: a few short paragraphs (Markdown allowed)
+about: |
+  I'm a security architect and engineer. I design security architectures and
+  controls, and then do the hands-on work of putting them in place.
+
+  The areas I work in:
+
+  - **Architecture:** threat modeling, zero trust, cloud and network design
+  - **Engineering:** identity and PAM, detection, security automation
+  - **OT / ICS:** zone and conduit design, IEC 62443
+  - **Governance:** risk, compliance and privacy (ISO 27001, NIST, NIS2, GDPR,
+    Israel's Privacy Protection Law)
+
+  Right now most of my time goes into **CBRBRKR**, a set of AI agents that
+  carry out security work: assessments, detection, compliance mapping and
+  reporting.
+
+# Contact links. Leave a value empty ("") to hide it.
+contact:
+  email: ""                  # e.g. you@example.com
+  github: "https://github.com/GLPRL"
+  linkedin: ""               # e.g. https://www.linkedin.com/in/your-handle
+  twitter: ""
+  website: ""
+
+# Repos to hide from the auto-generated project list
+hide_repos:
+  - glprl.github.io
+
+# Hide forked repos from the project list
+hide_forks: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

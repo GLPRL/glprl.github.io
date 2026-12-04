@@ -1,0 +1,12 @@
+# Skills shown in the "skills" section. Edit freely.
+# Each group becomes one block; items are shown as tags.
+- group: architecture
+  items: [Threat Modeling, Zero Trust, Secure Design Review, Cloud Security Architecture]
+- group: engineering
+  items: [Detection Engineering, Security Automation, IAM / PAM, Network Security]
+- group: domains
+  items: [ICS / OT Security, AI Security, Data Protection, AppSec]
+- group: frameworks
+  items: [NIST CSF, ISO 27001, IEC 62443, MITRE ATT&CK, NIS2, EU AI Act]
+- group: tooling
+  items: [Python, Bash, Git, Linux, Docker, AI Agents]

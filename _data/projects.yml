@@ -1,0 +1,7 @@
+# Optional: pinned projects, shown first with your own description.
+# Everything else is loaded automatically from GitHub.
+# `repo` must match the GitHub repo name; `description` overrides GitHub's.
+#
+# - repo: my-cool-project
+#   description: "What it does and why it's interesting."
+#   tags: [Python, CLI]
