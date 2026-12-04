@@ -51,6 +51,8 @@ contact:
 # Repos to hide from the auto-generated project list
 hide_repos:
   - glprl.github.io
+  - MCPRL
+  - MCPnotes
 
 # Hide forked repos from the project list
 hide_forks: true
