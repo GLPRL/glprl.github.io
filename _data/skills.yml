@@ -1,6 +1,6 @@
 # Skills shown in the "skills" section and on the CV. Edit freely.
 - group: AI & LLM security
-  items: [AI Agents, Agentic AI Security, LLM Guardrails, Prompt Injection Defense, PII Redaction (Presidio), AI Threat Modeling, AIBOM, A2A, MCP, Private LLM Deployment (LM Studio, LiteLLM), Policy-as-Code (OPA)]
+  items: [AI Agents, Agentic AI Security, LLM Guardrails, Prompt Injection Defense, PII Redaction (Presidio), AI Threat Modeling, AIBOM, A2A, MCP, "Private LLM Deployment (LM Studio, LiteLLM)", Policy-as-Code (OPA)]
 - group: Security architecture & risk
   items: [HLD & LLD Design, Defense in Depth, Risk Assessment, Threat Modeling, Compensating Controls, Third-Party Risk, Network Segmentation, Zero Trust Architecture, Hardening]
 - group: Frameworks & standards
