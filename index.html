@@ -2,7 +2,7 @@
 layout: default
 ---
 <section class="hero">
-  <p class="prompt"><span class="accent">{{ site.github_username | downcase }}@github</span>:<span class="blue">~</span>$ <span id="typed" data-text="whoami"></span><span class="cursor">▋</span></p>
+  <p class="prompt"><span class="accent">{{ site.github_username | downcase }}@github</span>:<span class="blue">~</span>$ <span id="typed" data-text="whoami"></span><span class="cursor" aria-hidden="true">▋</span></p>
   <h1 class="glitch" data-text="{{ site.name }}">{{ site.name }}</h1>
   <p class="handle dim">aka {{ site.github_username }}</p>
   <p class="role">&gt; {{ site.role }}</p>
@@ -17,7 +17,7 @@ layout: default
     <a class="btn ghost" href="{{ site.cv_pdf | relative_url }}" target="_blank" rel="noopener">./resume.pdf</a>
     <button class="btn ghost" type="button" data-open-term>&gt;_ terminal</button>
   </div>
-  <a class="scroll-hint" href="#about" aria-label="Scroll to about">▼</a>
+  <a class="scroll-hint" href="#about" aria-label="Skip to about"><span aria-hidden="true">▼</span></a>
 </section>
 
 <section id="about" class="section reveal">
@@ -75,7 +75,7 @@ layout: default
   <article class="featured{% if f.cover %} has-cover{% endif %}">
     <div class="featured-body">
     <div class="featured-head">
-      <span class="badge">★ featured</span>
+      <span class="badge"><span aria-hidden="true">★ </span>featured</span>
       {% if f.link and f.link != "" %}<a href="{{ f.link }}" target="_blank" rel="noopener" class="dim">view ↗</a>{% endif %}
     </div>
     <h3>{{ f.name }}</h3>
@@ -83,7 +83,7 @@ layout: default
     {{ f.description | markdownify }}
     {% if f.modules %}
     <ul class="modules">
-      {% for m in f.modules %}<li><span class="accent">›</span> {{ m }}</li>{% endfor %}
+      {% for m in f.modules %}<li><span class="accent" aria-hidden="true">›</span> {{ m }}</li>{% endfor %}
     </ul>
     {% endif %}
     {% if f.tags %}<div class="tags">{% for t in f.tags %}<span>#{{ t }}</span>{% endfor %}</div>{% endif %}
@@ -121,7 +121,7 @@ layout: default
     {% endfor %}
     <div class="skill-group" id="gh-langs" hidden>
       <h3>// languages on github</h3>
-      <div class="langbar" id="langbar"></div>
+      <div class="langbar" id="langbar" role="img" aria-label="Languages used in public repos"></div>
       <ul class="langlegend" id="langlegend"></ul>
     </div>
   </div>
@@ -134,7 +134,7 @@ layout: default
     {% for link in site.contact %}{% if link[1] != "" %}
     <li>
       <a href="{% if link[0] == 'email' %}mailto:{% endif %}{{ link[1] }}" {% unless link[0] == 'email' %}target="_blank" rel="noopener"{% endunless %}>
-        <span class="accent">&gt;</span> {{ link[0] }}<span class="dim"> → {{ link[1] | remove: 'https://' | remove: 'http://' | remove: 'www.' }}</span>
+        <span class="accent" aria-hidden="true">&gt;</span> {{ link[0] }}<span class="dim"> → {{ link[1] | remove: 'https://' | remove: 'http://' | remove: 'www.' }}</span>
       </a>
     </li>
     {% endif %}{% endfor %}

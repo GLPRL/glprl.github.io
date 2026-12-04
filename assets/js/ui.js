@@ -114,6 +114,7 @@
       if (f === "security.txt" || f === ".well-known/security.txt") return `see ${link("/.well-known/security.txt")}`;
       return `<span class="err">cat: ${esc(args[0] || "")}: no such file</span>`;
     }],
+    a11y: ["accessibility options", () => { close(); document.getElementById("a11y-btn")?.click(); return ""; }],
     sudo: [null, () => `<span class="err">${esc(user)} is not in the sudoers file.</span>`],
   };
   const aliases = { exp: "experience", work: "experience", certifications: "certs", "?": "help", man: "help", quit: "exit" };
@@ -149,7 +150,17 @@
   term.querySelector("[data-close-term]").addEventListener("click", close);
   term.addEventListener("click", (e) => { if (e.target === term) close(); });
   form.addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
+  // Keep keyboard focus inside the open terminal (it is a modal dialog).
+  term.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || e.target === input) return;
+    const f = [...term.querySelectorAll("button, input, a[href]")].filter((el) => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   input.addEventListener("keydown", (e) => {
+    if (e.key === "Tab" && e.shiftKey) return; // let Shift+Tab leave the input
     if (e.key === "ArrowUp") { e.preventDefault(); if (hIdx > 0) input.value = history[--hIdx]; }
     else if (e.key === "ArrowDown") { e.preventDefault(); hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ""; }
     else if (e.key === "Tab") {
@@ -174,5 +185,55 @@
   ["nf-path", "nf-path-err"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.textContent = path; // textContent: the path is never parsed as HTML
+  });
+})();
+
+/* ── accessibility options panel ─────────────────────────── */
+(() => {
+  const panel = document.getElementById("a11y");
+  const btn = document.getElementById("a11y-btn");
+  if (!panel || !btn) return;
+  const root = document.documentElement.classList;
+  const KEYS = ["contrast", "motion", "font", "links"];
+  const load = () => { try { return JSON.parse(localStorage.getItem("a11y") || "{}"); } catch (_) { return {}; } };
+  const save = (a) => { try { localStorage.setItem("a11y", JSON.stringify(a)); } catch (_) {} };
+
+  function apply(a) {
+    root.remove("a11y-text-115", "a11y-text-130");
+    if (a.text === "115" || a.text === "130") root.add("a11y-text-" + a.text);
+    KEYS.forEach((k) => root.toggle("a11y-" + k, !!a[k]));
+  }
+  function sync(a) {
+    panel.querySelectorAll('input[name="a11y-text"]').forEach((r) => { r.checked = r.value === (a.text || "100"); });
+    KEYS.forEach((k) => { const c = panel.querySelector(`input[name="${k}"]`); if (c) c.checked = !!a[k]; });
+  }
+  let state = load();
+  sync(state);
+
+  panel.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.name === "a11y-text") state.text = t.value;
+    else if (KEYS.includes(t.name)) state[t.name] = t.checked;
+    apply(state); save(state);
+  });
+  document.getElementById("a11y-reset").addEventListener("click", () => {
+    state = {}; apply(state); sync(state); save(state);
+  });
+
+  const open = () => {
+    const nav = document.querySelector(".nav");
+    if (nav) panel.style.top = `${Math.round(nav.getBoundingClientRect().bottom) + 8}px`; // sit below the nav at any height
+    panel.hidden = false; btn.setAttribute("aria-expanded", "true");
+    (panel.querySelector("input:checked") || panel.querySelector("input")).focus();
+  };
+  const close = (refocus = true) => {
+    panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+    if (refocus) btn.focus();
+  };
+  btn.addEventListener("click", () => (panel.hidden ? open() : close()));
+  document.getElementById("a11y-close").addEventListener("click", () => close());
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+  document.addEventListener("click", (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) close(false);
   });
 })();

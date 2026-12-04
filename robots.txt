@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /robots.txt
+---
+User-agent: *
+Disallow: /og-card/
+Disallow: /cv/
+
+Sitemap: {{ site.url }}/sitemap.xml

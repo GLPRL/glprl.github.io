@@ -5,7 +5,8 @@
   })();
   window.SITE = cfg;
   const $ = (s) => document.querySelector(s);
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motionOff = () => document.documentElement.classList.contains("a11y-motion");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches || motionOff();
   const API = "https://api.github.com";
   const CACHE_KEY = `gh-cache-${cfg.user}`;
   const CACHE_MS = 60 * 60 * 1000; // 1h, keeps us under the 60 req/h anonymous limit
@@ -83,7 +84,7 @@
     let last = 0;
     const draw = (t) => {
       requestAnimationFrame(draw);
-      if (t - last < 60 || document.hidden) return;
+      if (t - last < 60 || document.hidden || motionOff()) return;
       last = t;
       ctx.fillStyle = "rgba(7, 7, 7, 0.12)";
       ctx.fillRect(0, 0, w, h);
@@ -131,7 +132,7 @@
 
   const countUp = (el, n) => {
     if (!el) return;
-    if (reduceMotion || n === 0) { el.textContent = n; return; }
+    if (reduceMotion || motionOff() || n === 0) { el.textContent = n; return; }
     const start = performance.now(), dur = 900;
     const tick = (t) => {
       const p = Math.min(1, (t - start) / dur);
@@ -152,14 +153,14 @@
     const tags = (pin && pin.tags) || r.topics || [];
     return `
       <a class="card${pin ? " pinned" : ""}${r.archived ? " archived" : ""}" href="${esc(safeUrl(r.homepage || r.html_url))}" target="_blank" rel="noopener">
-        <div class="top"><span>${pin ? "★ pinned" : r.archived ? "🗄 archived" : "📁 repo"}</span><span>${esc(ago(r.pushed_at))}</span></div>
+        <div class="top"><span><span aria-hidden="true">${pin ? "★" : r.archived ? "🗄" : "📁"} </span>${pin ? "pinned" : r.archived ? "archived" : "repo"}</span><span>${esc(ago(r.pushed_at))}</span></div>
         <h3>${esc(r.name)}</h3>
         <p>${esc(desc)}</p>
         ${tags.length ? `<div class="tags">${tags.slice(0, 5).map((t) => `<span>#${esc(t)}</span>`).join("")}</div>` : ""}
         <div class="meta">
           ${r.language ? `<span><i class="lang-dot" data-color="${langColor(r.language)}"></i>${esc(r.language)}</span>` : ""}
-          <span>★ ${num(r.stargazers_count)}</span>
-          <span>⑂ ${num(r.forks_count)}</span>
+          <span><span aria-hidden="true">★</span> ${num(r.stargazers_count)}<span class="sr-only"> stars</span></span>
+          <span><span aria-hidden="true">⑂</span> ${num(r.forks_count)}<span class="sr-only"> forks</span></span>
         </div>
       </a>`;
   }
@@ -218,6 +219,8 @@
       `<span data-grow="${n}" data-color="${langColor(l)}" title="${esc(l)}"></span>`).join("");
     $("#langlegend").innerHTML = entries.map(([l, n]) =>
       `<li><i class="lang-dot" data-color="${langColor(l)}"></i>${esc(l)} <span>${Math.round((n / total) * 100)}%</span></li>`).join("");
+    $("#langbar").setAttribute("aria-label", "Languages in public repos: " +
+      entries.map(([l, n]) => `${l} ${Math.round((n / total) * 100)}%`).join(", "));
     paint($("#gh-langs"));
     $("#gh-langs").hidden = false;
   }

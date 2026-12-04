@@ -1,0 +1,43 @@
+{%- comment -%}
+  Canonical address and structured data (schema.org JSON-LD) for search engines.
+  JSON-LD is a data block, not a script, so the CSP doesn't need to allow it.
+{%- endcomment -%}
+{%- assign canonical = page.url | replace: 'index.html', '' | prepend: site.url -%}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="en_US">
+  <meta name="author" content="{{ site.name }}">
+{%- if page.url == "/404.html" %}
+  <meta name="robots" content="noindex">
+{%- endif %}
+{%- if page.url == "/" or page.url == "/index.html" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": {{ site.name | jsonify }},
+        "alternateName": {{ site.github_username | jsonify }},
+        "jobTitle": {{ site.data.cv.experience[0].role | jsonify }},
+        "description": {{ site.description | jsonify }},
+        "url": "{{ site.url }}/",
+        "image": "https://avatars.githubusercontent.com/{{ site.github_username }}?s=400",
+        "worksFor": { "@type": "Organization", "name": {{ site.data.cv.experience[0].org | jsonify }} },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bar-Ilan University" },
+        "knowsAbout": [{% for i in site.data.skills[1].items limit: 6 %}{{ i | jsonify }}, {% endfor %}"IoT security", "OT security", "AI security", "Threat intelligence"],
+        "sameAs": [{% assign first = true %}{% for link in site.contact %}{% if link[1] != "" and link[0] != "email" %}{% unless first %}, {% endunless %}{{ link[1] | jsonify }}{% assign first = false %}{% endif %}{% endfor %}]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "url": "{{ site.url }}/",
+        "name": {{ site.title | jsonify }},
+        "author": { "@id": "{{ site.url }}/#person" },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+{%- endif %}

@@ -10,7 +10,8 @@
   <meta name="theme-color" content="#070707">
   <meta property="og:title" content="{{ site.title }}">
   <meta property="og:description" content="{{ site.description }}">
-  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+{% include seo.html %}
   <meta property="og:type" content="website">
   <meta property="og:image" content="{{ site.url }}{{ site.og_image }}">
   <meta property="og:image:width" content="1200">
@@ -23,27 +24,52 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="scanlines" aria-hidden="true"></div>
 
-  <nav class="nav">
-    <a class="brand" href="{{ '/' | relative_url }}#top">~/{{ site.github_username | downcase }}<span class="cursor">_</span></a>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="{{ '/' | relative_url }}#top" aria-label="{{ site.name }}, home">~/{{ site.github_username | downcase }}<span class="cursor" aria-hidden="true">_</span></a>
     <ul>
-      <li><a href="{{ '/' | relative_url }}#about"><span class="dim">01.</span>about</a></li>
-      <li><a href="{{ '/' | relative_url }}#experience"><span class="dim">02.</span>experience</a></li>
-      <li><a href="{{ '/' | relative_url }}#projects"><span class="dim">03.</span>projects</a></li>
-      <li><a href="{{ '/' | relative_url }}#skills"><span class="dim">04.</span>skills</a></li>
-      <li><a href="{{ '/' | relative_url }}#contact"><span class="dim">05.</span>contact</a></li>
-      <li><button class="term-btn" type="button" data-open-term aria-label="Open terminal" title="Open terminal (press `)">&gt;_</button></li>
+      <li><a href="{{ '/' | relative_url }}#about"><span class="dim" aria-hidden="true">01.</span>about</a></li>
+      <li><a href="{{ '/' | relative_url }}#experience"><span class="dim" aria-hidden="true">02.</span>experience</a></li>
+      <li><a href="{{ '/' | relative_url }}#projects"><span class="dim" aria-hidden="true">03.</span>projects</a></li>
+      <li><a href="{{ '/' | relative_url }}#skills"><span class="dim" aria-hidden="true">04.</span>skills</a></li>
+      <li><a href="{{ '/' | relative_url }}#contact"><span class="dim" aria-hidden="true">05.</span>contact</a></li>
+      <li class="nav-tools">
+        <button class="term-btn" type="button" id="a11y-btn" aria-expanded="false" aria-controls="a11y" aria-label="Accessibility options" title="Accessibility options">Aa</button>
+        <button class="term-btn" type="button" data-open-term aria-label="Open terminal" title="Open terminal (press `)">&gt;_</button>
+      </li>
     </ul>
   </nav>
 
-  <main id="top">
+  <div class="a11y" id="a11y" hidden role="dialog" aria-labelledby="a11y-title">
+    <div class="a11y-head">
+      <h2 id="a11y-title">// accessibility</h2>
+      <button type="button" class="term-close" id="a11y-close" aria-label="Close accessibility options">✕</button>
+    </div>
+    <fieldset class="a11y-size">
+      <legend>Text size</legend>
+      <label><input type="radio" name="a11y-text" value="100" checked> <span>A</span></label>
+      <label><input type="radio" name="a11y-text" value="115"> <span class="s2">A</span></label>
+      <label><input type="radio" name="a11y-text" value="130"> <span class="s3">A</span></label>
+    </fieldset>
+    <label class="a11y-opt"><input type="checkbox" name="contrast"> High contrast</label>
+    <label class="a11y-opt"><input type="checkbox" name="motion"> Reduce motion</label>
+    <label class="a11y-opt"><input type="checkbox" name="font"> Readable font</label>
+    <label class="a11y-opt"><input type="checkbox" name="links"> Underline links</label>
+    <div class="a11y-foot">
+      <button type="button" class="btn ghost" id="a11y-reset">reset</button>
+      <span class="dim">saved on this device</span>
+    </div>
+  </div>
+
+  <main id="top" tabindex="-1">
     {{ content }}
   </main>
 
   <footer class="footer">
-    <span class="dim">$</span> echo "© {{ site.time | date: '%Y' }} {{ site.name }}" <span class="dim">// built with jekyll, hosted on github pages</span>
+    <span class="dim" aria-hidden="true">$</span> echo "© {{ site.time | date: '%Y' }} {{ site.name }}" <span class="dim">// built with jekyll, hosted on github pages</span>
   </footer>
 
   <div class="term" id="term" hidden role="dialog" aria-modal="true" aria-label="Terminal">
