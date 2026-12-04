@@ -130,15 +130,10 @@ main { width: min(1100px, 100% - 2 * var(--space)); margin-inline: auto; }
 .avatar-wrap { position: relative; width: clamp(140px, 22vw, 220px); }
 .avatar {
   width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius);
-  filter: grayscale(1) contrast(1.1) brightness(.9); mix-blend-mode: luminosity;
-  border: 1px solid var(--line); transition: filter .4s;
+  border: 1px solid var(--line); box-shadow: 0 0 40px -10px rgba(255, 42, 61, .45);
+  transition: box-shadow .4s, transform .4s;
 }
-.avatar-wrap::after {
-  content: ""; position: absolute; inset: 0; border-radius: var(--radius);
-  background: var(--accent); mix-blend-mode: multiply; opacity: .35; transition: opacity .4s; pointer-events: none;
-}
-.avatar-wrap:hover .avatar { filter: none; }
-.avatar-wrap:hover::after { opacity: 0; }
+.avatar-wrap:hover .avatar { box-shadow: 0 0 50px -6px rgba(255, 42, 61, .7); transform: translate(-3px, -3px); }
 .avatar-wrap::before {
   content: ""; position: absolute; inset: 12px -12px -12px 12px; border: 1px solid var(--accent);
   border-radius: var(--radius); z-index: -1; transition: inset .3s;

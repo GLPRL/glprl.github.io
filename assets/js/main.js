@@ -200,6 +200,7 @@
       countUp($("#stat-repos"), user.public_repos);
       countUp($("#stat-stars"), own.reduce((s, r) => s + r.stargazers_count, 0));
       countUp($("#stat-followers"), user.followers);
+      if (user.avatar_url && $("#avatar")) $("#avatar").src = user.avatar_url + (user.avatar_url.includes("?") ? "&" : "?") + "s=400";
       if (user.bio) $("#gh-bio").textContent = `// github bio: ${user.bio}`;
       renderRepos(repos);
     })
