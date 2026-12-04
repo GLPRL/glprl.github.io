@@ -2,13 +2,13 @@
 - group: AI & LLM security
   items: [AI Agents, Agentic AI Security, LLM Guardrails, Prompt Injection Defense, PII Redaction (Presidio), AI Threat Modeling, AIBOM, A2A, MCP, "Private LLM Deployment (LM Studio, LiteLLM)", Policy-as-Code (OPA)]
 - group: Security architecture & risk
-  items: [HLD & LLD Design, Defense in Depth, Risk Assessment, Threat Modeling, Compensating Controls, Third-Party Risk, Network Segmentation, Zero Trust Architecture, Hardening]
+  items: [HLD & LLD Design, Defense in Depth, Risk Assessment, Threat Modeling, Compensating Controls, Third-Party Risk, Network Segmentation, Zero Trust Architecture, Hardening, PKI]
 - group: Frameworks & standards
   items: [CIS Controls, NIST CSF, ISO 27001, IEC 62443, MITRE ATT&CK, MITRE ATLAS, OWASP Top 10 for LLM, NIST AI RMF, EU AI Act, NIS2, GDPR]
 - group: Security tools
-  items: [Active Directory, QRadar, ArcSight, Sentinel, Trend Micro, IDM, CyberInt, Elastic, Portnox, ForeScout, Claroty, Cisco Firewall, PKI]
+  items: [QRadar, ArcSight, Sentinel, Trend Micro, CyberInt, Portnox, ForeScout, Claroty, Cisco Firewall]
 - group: Platforms
-  items: [Defender 365, Purview, OPSWAT, Linux, Windows]
+  items: [Active Directory, IDM, Elastic, Defender 365, Purview, OPSWAT, Linux, Windows]
 - group: DevSecOps
   items: [Docker, Git, GitHub Actions, Gitleaks, Trivy]
 - group: Testing & dev
