@@ -169,18 +169,11 @@
       last = t;
       ctx.fillStyle = "rgba(7, 7, 7, 0.12)";
       ctx.fillRect(0, 0, w, h);
-      const live = !fxOff() && t - mouse.moved < 1200; // cursor moved recently
-      if (live) {
-        // start a stream at the cursor: the column under it begins falling from there
-        const c = Math.floor(mouse.x / size);
-        for (const k of [c - 1, c, c + 1]) {
-          if (k >= 0 && k < cols && Math.random() > 0.55) drops[k] = Math.max(0, mouse.y / size + (Math.random() * 2 - 1));
-        }
-      }
+      const live = !fxOff() && t - mouse.moved < 1200; // cursor moved recently: light up runes already near it
       for (let i = 0; i < cols; i++) {
         const x = i * size, y = drops[i] * size;
         const near = live && Math.hypot(x - mouse.x, y - mouse.y) < 140;
-        if (!near && Math.random() > 0.35) continue; // sparse, except near the cursor
+        if (Math.random() > 0.35) continue; // sparse
         const kind = near ? (Math.random() > 0.5 ? "white" : "hot") : Math.random() > 0.96 ? "white" : "base";
         ctx.drawImage(rune(kind), x - 4, y - size - 4, size + 8, size + 8);
         if (y > h && Math.random() > 0.975) drops[i] = 0;
