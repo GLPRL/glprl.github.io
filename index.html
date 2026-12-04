@@ -44,7 +44,8 @@ layout: default
           {% if job.current %}<span class="ref">(HEAD -&gt; now)</span>{% endif %}
           <span class="dim">{{ job.period }}</span>
         </div>
-        <h3>{{ job.role }} <span class="at">@ {{ job.org }}</span></h3>
+        <h3>{{ job.role }}</h3>
+        <p class="at"><span aria-hidden="true">@ </span>{{ job.org }}</p>
         <ul>
           {% for p in job.points %}<li>{{ p }}</li>{% endfor %}
         </ul>

@@ -63,6 +63,40 @@
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
+  /* ── mouse effects: shared pointer state ─────────────── */
+  // Only for a real mouse, and never with reduced motion or high contrast.
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  const osReduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const fxOff = () => !finePointer.matches || osReduce.matches || motionOff() ||
+    document.documentElement.classList.contains("a11y-contrast");
+  const mouse = { x: -9999, y: -9999, moved: 0 };
+  let spotQueued = false;
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || fxOff()) return;
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = performance.now();
+    if (!spotQueued) {
+      spotQueued = true;
+      requestAnimationFrame(() => {
+        spotQueued = false;
+        const r = document.documentElement.style; // CSSOM, allowed by the CSP
+        r.setProperty("--mx", `${mouse.x}px`);
+        r.setProperty("--my", `${mouse.y}px`);
+        document.documentElement.classList.add("fx-on");
+      });
+    }
+    // card glow: track the cursor inside the hovered card
+    const card = e.target.closest && e.target.closest(".fx");
+    if (card) {
+      const b = card.getBoundingClientRect();
+      card.style.setProperty("--x", `${e.clientX - b.left}px`);
+      card.style.setProperty("--y", `${e.clientY - b.top}px`);
+    }
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => {
+    mouse.x = mouse.y = -9999;
+    document.documentElement.classList.remove("fx-on");
+  });
+
   /* ── matrix-ish background ─────────────────────────── */
   const canvas = $("#bg");
   if (canvas && !reduceMotion) {
@@ -89,17 +123,28 @@
       ctx.fillStyle = "rgba(7, 7, 7, 0.12)";
       ctx.fillRect(0, 0, w, h);
       ctx.font = `${size - 2}px JetBrains Mono, monospace`;
+      const live = !fxOff() && t - mouse.moved < 1200; // cursor moved recently
+      if (live) {
+        // start a stream at the cursor: the column under it begins falling from there
+        const c = Math.floor(mouse.x / size);
+        for (const k of [c - 1, c, c + 1]) {
+          if (k >= 0 && k < cols && Math.random() > 0.55) drops[k] = Math.max(0, mouse.y / size + (Math.random() * 2 - 1));
+        }
+      }
       for (let i = 0; i < cols; i++) {
-        if (Math.random() > 0.35) continue; // sparse
-        const y = drops[i] * size;
-        ctx.fillStyle = Math.random() > 0.96 ? "#ffffff" : "#8a1420";
-        ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * size, y);
+        const x = i * size, y = drops[i] * size;
+        const near = live && Math.hypot(x - mouse.x, y - mouse.y) < 140;
+        if (!near && Math.random() > 0.35) continue; // sparse, except near the cursor
+        ctx.fillStyle = near ? (Math.random() > 0.5 ? "#ffffff" : "#ff2a3d") : Math.random() > 0.96 ? "#ffffff" : "#8a1420";
+        ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], x, y);
         if (y > h && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;
       }
     };
     requestAnimationFrame(draw);
   }
+
+  document.querySelectorAll(".skill-group, .side-card, .featured, .nf-box, .contact-form").forEach((el) => el.classList.add("fx"));
 
   /* ── avatar fallback (replaces an inline onerror, which the CSP blocks) ── */
   const av = $("#avatar");
@@ -194,6 +239,7 @@
         .join("");
       grid.querySelectorAll(".card").forEach((c, i) => (c.style.animationDelay = `${i * 50}ms`));
       paint(grid);
+      grid.querySelectorAll(".card").forEach((c) => c.classList.add("fx"));
     };
     if (langs.length > 1) {
       filters.innerHTML = ["all", ...langs].map((l, i) =>

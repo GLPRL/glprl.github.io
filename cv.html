@@ -22,9 +22,10 @@ body_class: cv
   {% for job in site.data.cv.experience %}
   <div class="cv-job">
     <div class="cv-job-head">
-      <h3>{{ job.role }} <span>· {{ job.org }}</span></h3>
+      <h3>{{ job.role }}</h3>
       <span class="cv-date">{{ job.period }}</span>
     </div>
+    <p class="cv-org">{{ job.org }}</p>
     <ul>{% for p in job.points %}<li>{{ p }}</li>{% endfor %}</ul>
   </div>
   {% endfor %}

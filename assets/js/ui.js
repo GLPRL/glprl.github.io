@@ -68,7 +68,7 @@
     whoami: ["who this is", () => `${esc(S.name)}\n${esc(S.role)}\n${esc(S.tagline)}`],
     about: ["short bio", () => esc(S.about)],
     experience: ["work history", () => (cv.experience || []).map((j) =>
-      `<span class="accent">${esc(j.hash || "")}</span> ${esc(j.period)}\n<b>${esc(j.role)}</b> @ ${esc(j.org)}\n` +
+      `<span class="accent">${esc(j.hash || "")}</span> ${esc(j.period)}\n<b>${esc(j.role)}</b>\n@ ${esc(j.org)}\n` +
       (j.points || []).map((p) => `  - ${esc(p)}`).join("\n")).join("\n\n")],
     education: ["degrees and courses", () => (cv.education || []).map((e) => `- ${esc(e.name)}, ${esc(e.org)}`).join("\n")],
     certs: ["certifications and training", () => (cv.certifications || []).map((c) => `- ${esc(c.name)}: ${esc(c.detail)}`).join("\n")],
