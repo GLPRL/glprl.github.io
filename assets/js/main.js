@@ -125,10 +125,34 @@
           if (x1 === x2 && Math.abs(y1 - y2) > 8) y2 = y1 + (y2 > y1 ? 4 : -4); // keep verticals short
           lines.push([x1, y1, x2, y2]);
         }
+        lines.forEach((l) => { if (rnd() < 0.5) l.push(1); }); // which end gets the point
         set.push(lines);
       }
       return set;
     })();
+    // One chiselled stroke from A to B: a sharp point at A, a thick body, and a
+    // slanted, slightly flared cut at B, like a mark struck into stone.
+    const chisel = (g, [ax, ay, bx, by]) => {
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      const dx = (bx - ax) / len, dy = (by - ay) / len; // along the stroke
+      const nx = -dy, ny = dx;                          // across the stroke
+      const hw = 1.35, taper = Math.min(3.2, len * 0.4), flare = hw * 1.4;
+      const P = (t, u) => [ax + dx * t + nx * u, ay + dy * t + ny * u];
+      const pts = [
+        P(0, 0),                        // sharp point
+        P(taper, hw),
+        P(len - 1.6, flare),            // flare before the cut
+        P(len + hw * 1.2, flare),       // slanted chisel cut
+        P(len - hw * 0.8, -flare),
+        P(len - 1.6, -flare),
+        P(taper, -hw),
+      ];
+      g.beginPath();
+      g.moveTo(...pts[0]);
+      for (const q of pts.slice(1)) g.lineTo(...q);
+      g.closePath();
+      g.fill();
+    };
     // Pre-render every rune in each colour once (fast drawImage per frame).
     let sprites = {};
     const buildSprites = (dpr) => {
@@ -140,11 +164,9 @@
           c.width = (size + 8) * dpr; c.height = (size + 8) * dpr;
           const g = c.getContext("2d");
           g.scale(dpr, dpr); g.translate(4, 4);
-          g.strokeStyle = color; g.lineWidth = 1.6; g.lineCap = "square"; g.lineJoin = "miter";
+          g.fillStyle = color;
           if (blur) { g.shadowColor = "#ff2a3d"; g.shadowBlur = blur; }
-          g.beginPath();
-          for (const [a, b, c2, d] of lines) { g.moveTo(a, b); g.lineTo(c2, d); }
-          g.stroke();
+          for (const [a, b, c2, d, flip] of lines) chisel(g, flip ? [c2, d, a, b] : [a, b, c2, d]);
           return c;
         });
       }
