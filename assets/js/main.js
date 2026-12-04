@@ -101,7 +101,8 @@
   const canvas = $("#bg");
   if (canvas && !reduceMotion) {
     const ctx = canvas.getContext("2d");
-    const size = 16;
+    const size = 22;              // rune cell in px
+    const k = size / 16;          // shapes are designed on a 16 px grid, scaled up
     let cols, drops, w, h;
 
     /* Rune glyphs: original angular shapes generated here (no font, no
@@ -110,7 +111,7 @@
     const runes = (() => {
       let seed = 1337;
       const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-      const X = [3, 8, 13], Y = [2, 6, 10, 14];
+      const X = [3, 8, 13].map((v) => v * k), Y = [2, 6, 10, 14].map((v) => v * k);
       const pick = (a) => a[(rnd() * a.length) | 0];
       const set = [];
       for (let n = 0; n < 48; n++) {
@@ -122,7 +123,7 @@
           const x1 = pick(X), y1 = pick(Y);
           let x2 = pick(X), y2 = pick(Y);
           if (x1 === x2 && y1 === y2) { x2 = x1 === X[0] ? X[2] : X[0]; }
-          if (x1 === x2 && Math.abs(y1 - y2) > 8) y2 = y1 + (y2 > y1 ? 4 : -4); // keep verticals short
+          if (x1 === x2 && Math.abs(y1 - y2) > 8 * k) y2 = y1 + (y2 > y1 ? 4 * k : -4 * k); // keep verticals short
           lines.push([x1, y1, x2, y2]);
         }
         lines.forEach((l) => { if (rnd() < 0.5) l.push(1); }); // which end gets the point
@@ -136,15 +137,15 @@
       const len = Math.hypot(bx - ax, by - ay) || 1;
       const dx = (bx - ax) / len, dy = (by - ay) / len; // along the stroke
       const nx = -dy, ny = dx;                          // across the stroke
-      const hw = 1.35, taper = Math.min(3.2, len * 0.4), flare = hw * 1.4;
+      const hw = 1.35 * k, taper = Math.min(3.2 * k, len * 0.4), flare = hw * 1.4;
       const P = (t, u) => [ax + dx * t + nx * u, ay + dy * t + ny * u];
       const pts = [
         P(0, 0),                        // sharp point
         P(taper, hw),
-        P(len - 1.6, flare),            // flare before the cut
+        P(len - 1.6 * k, flare),        // flare before the cut
         P(len + hw * 1.2, flare),       // slanted chisel cut
         P(len - hw * 0.8, -flare),
-        P(len - 1.6, -flare),
+        P(len - 1.6 * k, -flare),
         P(taper, -hw),
       ];
       g.beginPath();
