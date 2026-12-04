@@ -1,7 +1,7 @@
 # ── Site settings ────────────────────────────────────────────
 # Edit these values; everything on the page reads from here.
 title: "GLPRL"
-description: "Security architect and engineer. Cloud, enterprise and OT security. Building CBRBRKR: threat intel, threat hunting, AI security and agentic XDR."
+description: "Security architect and engineer. Enterprise and OT security. Building CBRBRKR: threat intel, threat hunting, AI security and agentic XDR."
 url: "https://glprl.github.io"
 baseurl: ""
 
@@ -11,7 +11,7 @@ github_username: GLPRL
 # Hero section
 name: "GLPRL"                # TODO: your real name, if you want it shown
 role: "security architect & engineer"
-tagline: "Cloud, enterprise and OT security. Currently building CBRBRKR."
+tagline: "Enterprise and OT security. Currently building CBRBRKR."
 
 # About section: a few short paragraphs (Markdown allowed)
 about: |
